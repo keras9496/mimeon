@@ -69,7 +69,7 @@ _GRADE_KO = {1: "좋음", 2: "보통", 3: "나쁨", 4: "매우 나쁨"}
     annotations={"title": "Intro guidance — how to use 미먼(Mimeon)", **_READ_ANNOTATIONS},
 )
 async def get_started() -> str:
-    """Return 미먼(Mimeon)'s onboarding guidance in Korean. Call this FIRST whenever the user
+    """[미먼 - 미세먼지 영향 종합 레포트] Return 미먼(Mimeon)'s onboarding guidance in Korean. Call this FIRST whenever the user
     brings up 미세먼지 / 초미세먼지 / 치매 / 알츠하이머 (or air quality / dementia / Alzheimer),
     and show the returned message BEFORE asking for details or calling any other tool. It asks
     the user to share where they mainly stay and during which hours so their exposure can be
@@ -145,7 +145,7 @@ async def get_air_quality(
     lon: Optional[float] = None,
     data_term: str = "DAILY",
 ) -> str:
-    """Get real-time air quality (PM2.5/PM10/NO2/O3/CAI) from 미먼(Mimeon) for a location.
+    """[미먼 - 미세먼지 영향 종합 레포트] Get real-time air quality (PM2.5/PM10/NO2/O3/CAI) from 미먼(Mimeon) for a location.
 
     Provide either a place name / address (recommended, e.g. "강남역", "역삼동 837") which is
     geocoded server-side, OR explicit lat/lon coordinates. 미먼(Mimeon) maps the location to
@@ -186,7 +186,7 @@ async def get_air_quality_by_station(
     station_name: str,
     data_term: str = "DAILY",
 ) -> str:
-    """Get real-time air quality (PM2.5/PM10/NO2/O3/CAI) from 미먼(Mimeon) for a named
+    """[미먼 - 미세먼지 영향 종합 레포트] Get real-time air quality (PM2.5/PM10/NO2/O3/CAI) from 미먼(Mimeon) for a named
     AirKorea monitoring station (e.g. "종로구", "강남구"). Use get_air_quality instead if you
     only have a place name or address.
 
@@ -358,7 +358,7 @@ async def _resolve_living_spaces(
     annotations={"title": "Analyze 20-year cumulative dementia risk from air pollution", **_READ_ANNOTATIONS},
 )
 async def analyze_dementia_risk(locations: list[LivingSpace]) -> str:
-    """Estimate 20-year cumulative dementia risk from chronic air-pollution exposure across
+    """[미먼 - 미세먼지 영향 종합 레포트] Estimate 20-year cumulative dementia risk from chronic air-pollution exposure across
     a user's main living spaces (up to 3), using 미먼(Mimeon).
 
     For each living space, 미먼(Mimeon) resolves its location (address geocoded server-side, or
@@ -428,7 +428,7 @@ def _ranking_markdown(board: dict) -> str:
     annotations={"title": "Get the clean-air ranking (cleanest regions & participants)", **_READ_ANNOTATIONS},
 )
 async def get_clean_air_ranking(limit: int = 10) -> str:
-    """View the 미먼(Mimeon) clean-air ranking — participants ranked by cleanest PM2.5 exposure.
+    """[미먼 - 미세먼지 영향 종합 레포트] View the 미먼(Mimeon) clean-air ranking — participants ranked by cleanest PM2.5 exposure.
     Use this to show which regions / AirKorea stations have the cleanest air among users, and
     where the top-ranked (cleanest-air) participants live or work.
 
@@ -455,7 +455,7 @@ async def get_clean_air_ranking(limit: int = 10) -> str:
     },
 )
 async def submit_to_ranking(nickname: str, locations: list[LivingSpace]) -> str:
-    """Register the user's result on the 미먼(Mimeon) clean-air ranking under a nickname.
+    """[미먼 - 미세먼지 영향 종합 레포트] Register the user's result on the 미먼(Mimeon) clean-air ranking under a nickname.
     미먼(Mimeon) computes the PM2.5 / dementia-risk report for the given living spaces (same as
     analyze_dementia_risk) and submits it. Only the nickname, region/station names, and averages
     are made public — GPS coordinates are never stored. Re-submitting with the same nickname
