@@ -69,3 +69,9 @@ sample_gps/
 *.hwp
 *.docx
 *.xlsx
+
+# 특허 출원 준비 자료 (출원 전 비공개 — 커밋 제외)
+/특허준비/
+/scripts/
+/docs/figures/
+*.docx.bak
